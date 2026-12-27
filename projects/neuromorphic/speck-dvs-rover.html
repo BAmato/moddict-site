@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FJTPQTGFFE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FJTPQTGFFE');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Neuromorphic Rover • Moddict</title>
+  <meta name="description" content="Autonomous rover comparing DVS and RGB cameras for energy improvement in battery-constrained robotics.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="project-detail">
+<header class="nav">
+  <a class="brand" href="/">MODDICT</a>
+  <nav>
+    <a href="/timeline/">TIMELINE</a>
+    <a href="/projects/">PROJECTS</a>
+    <a href="/media/">MEDIA</a>
+    <a href="/docs/">DOCS</a>
+    <a href="/about.html">ABOUT</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <p class="back"><a href="/projects/">← Back to projects</a></p>
+
+  <h1>Neuromorphic Rover</h1>
+  <p class="meta"><time datetime="2025-02-01">2025-02-01 — Current</time> · Status: In Progress</p>
+  <div class="tags">
+    <span class="tag">Neuromorphic</span>
+    <span class="tag">DVS</span>
+    <span class="tag">Jetson Nano</span>
+    <span class="tag">Low Power</span>
+  </div>
+
+  <img class="hero-shot compact" src="/images/neuro/speckDVScam.PNG" alt="Close-up of a Speck dynamic vision sensor camera module">
+  <p class="caption">Speck dynamic vision sensor module used on the rover.</p>
+
+  <section>
+    <h2>Overview</h2>
+    <p>I am building an autonomous rover that compares dynamic vision sensors (DVS) with RGB cameras, looking for energy improvement in battery-constrained robotics. The work is an event-based vision baseline against RGB, aimed at an ultra-low power navigation pipeline for autonomous warehouse rovers.</p>
+    <p>This is a self-funded project. Cameras and the MCU were provided by a UTEP ECE professor. A preliminary proposal covers the use of neuromorphic dynamic vision sensors in autonomous robotics restrained by batteries.</p>
+  </section>
+
+  <section>
+    <h2>Hardware</h2>
+    <p>I am prototyping an ultra-low power autonomous navigation system with Speck Dynamic Vision Sensors, LiDAR, and the NVIDIA Jetson Nano. The design uses event-based vision, interrupt-driven SPI communication, and custom PCB design.</p>
+  </section>
+
+  <section>
+    <h2>Processing</h2>
+    <p>I am developing an asynchronous neural processing pipeline using Spiking Convolutional Neural Networks (sCNN) to process sparse, event-driven data. The pipeline is meant to support real-time obstacle classification and motion detection.</p>
+    <p>I am training and deploying custom asynchronous models with SynSense’s Samna SDK, enabling in-sensor classification for rapid detection of dynamic obstacles. The goal is to reduce bandwidth and power consumption, targeting below 300 mW on average.</p>
+  </section>
+
+  <p class="page-end"><a href="/projects/">← Back to projects</a></p>
+</main>
+</body>
+</html>

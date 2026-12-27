@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FJTPQTGFFE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FJTPQTGFFE');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Autonomous Ground Station (30k Rocket) • Moddict</title>
+  <meta name="description" content="Autonomous ground station for long-range acquisition of real-time telemetry and control logic.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="project-detail">
+<header class="nav">
+  <a class="brand" href="/">MODDICT</a>
+  <nav>
+    <a href="/timeline/">TIMELINE</a>
+    <a href="/projects/">PROJECTS</a>
+    <a href="/media/">MEDIA</a>
+    <a href="/docs/">DOCS</a>
+    <a href="/about.html">ABOUT</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <p class="back"><a href="/projects/">← Back to projects</a></p>
+
+  <h1>Autonomous Ground Station (30k Rocket)</h1>
+  <p class="meta"><time datetime="2024-09-05">2024-09-05 — Current</time> · Status: In Progress</p>
+  <div class="tags">
+    <span class="tag">Avionics</span>
+    <span class="tag">XBee Transceiver</span>
+    <span class="tag">ISM Communications</span>
+    <span class="tag">Control Systems</span>
+  </div>
+
+  <img class="hero-shot" src="/images/groundStation/gndStation.jpeg" alt="Ground station antenna array on a motorized mount above a wooden equipment rack">
+  <p class="caption">Ground station hardware during a ground test, with the antenna boom, motor assembly, and electronics rack.</p>
+
+  <section>
+    <h2>Overview</h2>
+    <p>I am building an autonomous ground station for long-range data acquisition of real-time telemetry and control logic. The work is with the UTEP Sun City Summit Rocket Team, where I have been a Special Projects Member since Fall 2024.</p>
+  </section>
+
+  <section>
+    <h2>Tracking and telemetry</h2>
+    <p>I designed an autonomous antenna tracking system that uses sensor fusion, with a Kalman filter, of accelerometer, barometer, and GPS data to keep the antenna aligned with the rocket trajectory in real time.</p>
+    <p>I implemented a low-latency XBee telemetry uplink and downlink using FHSS in the 900 MHz ISM band, for transmission of accelerometer and GPS data.</p>
+    <p>I developed C++ embedded control firmware on a National Instruments roboRIO. The firmware uses a closed-loop PID system to convert fused telemetry data into motor commands for real-time antenna orientation.</p>
+  </section>
+
+  <section>
+    <h2>RF validation</h2>
+    <p>I performed system-level RF validation, including line-of-sight range testing, SWR measurements, and end-to-end telemetry integrity checks, to support reliable communications during flight operations.</p>
+  </section>
+
+  <section>
+    <h2>Public code</h2>
+    <p>Two public repositories are related to this ground station work.</p>
+    <ul>
+      <li><a href="https://github.com/BAmato/OhmsGroundStation" target="_blank" rel="noopener">OhmsGroundStation</a> is described as a ground station for tracking a rocket in real time over a 900 MHz XBee Pro 900HP radio link, using accelerometer values in a closed feedback loop. The files include an Arduino telemetry sketch that reads GPS and an MPU6050 and sends timestamp, position, orientation, and acceleration over XBee, plus STM32 firmware that logs accelerometer samples to flash after a launch threshold.</li>
+      <li><a href="https://github.com/BAmato/GroundStationV2" target="_blank" rel="noopener">GroundStationV2</a> is a WPILib C++ project for the ground station on a roboRIO. In Test mode it resets the antenna encoder, publishes encoder position and motor current, and can drive the antenna motor toward a target angle.</li>
+    </ul>
+  </section>
+
+  <p class="page-end"><a href="/projects/">← Back to projects</a></p>
+</main>
+</body>
+</html>
