@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FJTPQTGFFE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-FJTPQTGFFE');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Autonomous Ground Station (30k Rocket) • Moddict</title>
+  <meta name="description" content="Autonomous ground station for long-range acquisition of real-time telemetry and control logic.">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="project-detail">
+<header class="nav">
+  <a class="brand" href="/">MODDICT</a>
+  <nav>
+    <a href="/timeline/">TIMELINE</a>
+    <a href="/projects/">PROJECTS</a>
+    <a href="/media/">MEDIA</a>
+    <a href="/docs/">DOCS</a>
+    <a href="/about.html">ABOUT</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <p class="back"><a href="/projects/">← Back to projects</a></p>
+
+  <h1>Autonomous Ground Station (30k Rocket)</h1>
+  <p class="meta"><time datetime="2024-09-05">2024-09-05 — Current</time> · Status: In Progress</p>
+  <div class="tags">
+    <span class="tag">Avionics</span>
+    <span class="tag">XBee Transceiver</span>
+    <span class="tag">ISM Communications</span>
+    <span class="tag">Control Systems</span>
+  </div>
+
+  <img class="hero-shot portrait" src="/images/groundStation/gndStation.jpeg" alt="Ground station antenna array on a motorized mount above a wooden equipment rack">
+  <p class="caption">Ground station hardware during a ground test, with the antenna boom, motor assembly, and electronics rack.</p>
+
+  <section>
+    <h2>Overview</h2>
+    <p>I am building an autonomous ground station for long-range acquisition of real-time telemetry and control logic. I have been a Special Projects Member on the UTEP Sun City Summit Rocket Team since Fall 2024.</p>
+  </section>
+
+  <section>
+    <h2>Tracking and telemetry</h2>
+    <p>I designed an autonomous antenna tracking system that fuses accelerometer, barometer, and GPS data with a Kalman filter, so the antenna can stay aligned with the rocket in real time.</p>
+    <p>I implemented a low-latency XBee uplink and downlink using FHSS in the 900 MHz ISM band to carry accelerometer and GPS data.</p>
+    <p>I wrote C++ control firmware on a National Instruments roboRIO. A closed-loop PID system turns the fused telemetry into motor commands that orient the antenna.</p>
+  </section>
+
+  <section>
+    <h2>RF validation</h2>
+    <p>I ran system-level RF checks, including line-of-sight range testing, SWR measurements, and end-to-end telemetry integrity checks, to keep communications reliable through flight operations.</p>
+  </section>
+
+  <section>
+    <h2>Code</h2>
+    <p>I keep the public code for this project in two repositories.</p>
+    <ul>
+      <li><a href="https://github.com/BAmato/OhmsGroundStation" target="_blank" rel="noopener">OhmsGroundStation</a> holds my telemetry code for tracking over a 900 MHz XBee Pro 900HP link, using accelerometer feedback. An Arduino sketch reads GPS and an MPU6050 and sends timestamp, position, orientation, and acceleration over XBee. STM32 firmware logs accelerometer samples to flash after launch.</li>
+      <li><a href="https://github.com/BAmato/GroundStationV2" target="_blank" rel="noopener">GroundStationV2</a> is my roboRIO project for the ground station. In Test mode it resets the antenna encoder, reports encoder position and motor current, and can drive the antenna motor to a target angle.</li>
+    </ul>
+  </section>
+
+  <p class="page-end"><a href="/projects/">← Back to projects</a></p>
+</main>
+</body>
+</html>
