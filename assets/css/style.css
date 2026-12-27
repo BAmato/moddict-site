@@ -125,10 +125,21 @@ a:hover { text-decoration: underline; }
   width: auto;
   max-width: min(100%, 360px);
 }
+.project-page .hero-shot.portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, 720px);
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+}
 .project-page .caption {
   color: var(--muted);
   font-size: 0.9rem;
   margin: 0 0 8px;
+}
+.project-page .hero-shot.portrait + .caption {
+  text-align: center;
 }
 .project-page .gallery {
   display: grid;
@@ -158,6 +169,12 @@ a:hover { text-decoration: underline; }
 }
 .project-page .page-end {
   margin-top: 36px;
+}
+
+@media (min-width: 721px) {
+  .project-page .hero-shot.portrait {
+    max-height: 420px;
+  }
 }
 
 @media (max-width: 720px) {
